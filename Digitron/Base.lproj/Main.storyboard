@@ -3,6 +3,7 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -25,97 +26,86 @@
             </objects>
             <point key="canvasLocation" x="897" y="132"/>
         </scene>
-        <!--Каталог-->
-        <scene sceneID="QGL-x2-eWY">
-            <objects>
-                <tableViewController title="Каталог" id="Hhv-Wj-QTp" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="qcw-oX-Gw0">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <prototypes>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="Ave-tQ-adp">
-                                <rect key="frame" x="0.0" y="50" width="393" height="51"/>
-                                <autoresizingMask key="autoresizingMask"/>
-                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Ave-tQ-adp" id="rks-uA-OKN">
-                                    <rect key="frame" x="0.0" y="0.0" width="393" height="51"/>
-                                    <autoresizingMask key="autoresizingMask"/>
-                                </tableViewCellContentView>
-                            </tableViewCell>
-                        </prototypes>
-                        <connections>
-                            <outlet property="dataSource" destination="Hhv-Wj-QTp" id="gd6-0y-TcP"/>
-                            <outlet property="delegate" destination="Hhv-Wj-QTp" id="wMQ-gw-x3x"/>
-                        </connections>
-                    </tableView>
-                    <navigationItem key="navigationItem" title="Root View Controller" id="0ML-E5-rFZ"/>
-                </tableViewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="e0N-lx-Nzq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="2639" y="-9"/>
-        </scene>
-        <!--Избранное-->
-        <scene sceneID="dtS-tc-1jz">
-            <objects>
-                <tableViewController title="Избранное" id="fKc-iu-hVz" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="Px8-UD-jDy">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <prototypes>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="Lrb-ie-34e">
-                                <rect key="frame" x="0.0" y="50" width="393" height="51"/>
-                                <autoresizingMask key="autoresizingMask"/>
-                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Lrb-ie-34e" id="c6b-sm-YDf">
-                                    <rect key="frame" x="0.0" y="0.0" width="393" height="51"/>
-                                    <autoresizingMask key="autoresizingMask"/>
-                                </tableViewCellContentView>
-                            </tableViewCell>
-                        </prototypes>
-                        <connections>
-                            <outlet property="dataSource" destination="fKc-iu-hVz" id="QfV-nz-Neu"/>
-                            <outlet property="delegate" destination="fKc-iu-hVz" id="Jez-fI-yJv"/>
-                        </connections>
-                    </tableView>
-                    <navigationItem key="navigationItem" title="Root View Controller" id="N72-bF-vuS"/>
-                </tableViewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="E7E-8C-xWh" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="2636" y="654"/>
-        </scene>
         <!--Избранное-->
         <scene sceneID="Fte-UP-JlC">
             <objects>
                 <navigationController id="QJI-Lw-an4" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Избранное" image="heart" catalog="system" id="T7H-YT-ZuR"/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="uLT-cl-fL2">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" prefersLargeTitles="YES" id="uLT-cl-fL2">
                         <rect key="frame" x="0.0" y="118" width="393" height="54"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
-                        <segue destination="fKc-iu-hVz" kind="relationship" relationship="rootViewController" id="zLW-qn-f5M"/>
+                        <segue destination="Yv9-Lz-jcz" kind="relationship" relationship="rootViewController" id="WZj-fX-MKq"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ged-ru-Mh6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1729" y="654"/>
         </scene>
+        <!--View Controller-->
+        <scene sceneID="Lbj-fc-GY2">
+            <objects>
+                <viewController id="Yv9-Lz-jcz" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ceS-9n-G1d">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="lx1-xi-2Zl"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Избранное" largeTitleDisplayMode="always" id="Xo3-t7-h0V"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="29z-jt-uxj" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2603" y="672"/>
+        </scene>
         <!--Каталог-->
         <scene sceneID="moE-bC-GKd">
             <objects>
                 <navigationController title="Каталог" id="I15-Hh-5q2" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Каталог" image="square.grid.2x2" catalog="system" id="jq5-8A-OwY"/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="HmW-mo-buO">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" prefersLargeTitles="YES" id="HmW-mo-buO">
                         <rect key="frame" x="0.0" y="118" width="393" height="54"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
-                        <segue destination="Hhv-Wj-QTp" kind="relationship" relationship="rootViewController" id="2Bf-FL-LpS"/>
+                        <segue destination="u9v-2H-ffM" kind="relationship" relationship="rootViewController" id="wJc-2s-Ssa"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FPE-SY-u9i" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1733" y="-9"/>
+        </scene>
+        <!--Catalog View Controller-->
+        <scene sceneID="SHl-3d-BNU">
+            <objects>
+                <viewController id="u9v-2H-ffM" customClass="CatalogViewController" customModule="Digitron" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="KL9-Wo-1Ar">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="HkW-3N-si7">
+                                <rect key="frame" x="0.0" y="172" width="393" height="563"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="j2Z-3I-qpG"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="HkW-3N-si7" firstAttribute="leading" secondItem="j2Z-3I-qpG" secondAttribute="leading" id="691-cx-EO2"/>
+                            <constraint firstItem="HkW-3N-si7" firstAttribute="top" secondItem="j2Z-3I-qpG" secondAttribute="top" id="8W7-QW-U9P"/>
+                            <constraint firstItem="j2Z-3I-qpG" firstAttribute="trailing" secondItem="HkW-3N-si7" secondAttribute="trailing" id="Xhm-jT-gWY"/>
+                            <constraint firstItem="j2Z-3I-qpG" firstAttribute="bottom" secondItem="HkW-3N-si7" secondAttribute="bottom" id="gw7-dQ-I9L"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Каталог" largeTitleDisplayMode="always" id="OjP-dd-eWh"/>
+                    <connections>
+                        <outlet property="tableView" destination="HkW-3N-si7" id="0Gh-bH-pwZ"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="JPf-9Y-0B9" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2605" y="-28"/>
         </scene>
     </scenes>
     <resources>
