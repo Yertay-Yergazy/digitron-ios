@@ -31,7 +31,7 @@
             <objects>
                 <navigationController id="QJI-Lw-an4" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Избранное" image="heart" catalog="system" id="T7H-YT-ZuR"/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" prefersLargeTitles="YES" id="uLT-cl-fL2">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="uLT-cl-fL2">
                         <rect key="frame" x="0.0" y="118" width="393" height="54"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
@@ -43,7 +43,7 @@
             </objects>
             <point key="canvasLocation" x="1729" y="654"/>
         </scene>
-        <!--View Controller-->
+        <!--Избранное-->
         <scene sceneID="Lbj-fc-GY2">
             <objects>
                 <viewController id="Yv9-Lz-jcz" sceneMemberID="viewController">
@@ -64,7 +64,7 @@
             <objects>
                 <navigationController title="Каталог" id="I15-Hh-5q2" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Каталог" image="square.grid.2x2" catalog="system" id="jq5-8A-OwY"/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" prefersLargeTitles="YES" id="HmW-mo-buO">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="HmW-mo-buO">
                         <rect key="frame" x="0.0" y="118" width="393" height="54"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
@@ -76,7 +76,7 @@
             </objects>
             <point key="canvasLocation" x="1733" y="-9"/>
         </scene>
-        <!--Catalog View Controller-->
+        <!--Каталог-->
         <scene sceneID="SHl-3d-BNU">
             <objects>
                 <viewController id="u9v-2H-ffM" customClass="CatalogViewController" customModule="Digitron" customModuleProvider="target" sceneMemberID="viewController">
@@ -87,6 +87,70 @@
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="HkW-3N-si7">
                                 <rect key="frame" x="0.0" y="172" width="393" height="563"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="default" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="ProductCell" id="mJh-Le-7ko" customClass="ProductCell" customModule="Digitron" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="104"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="mJh-Le-7ko" id="qc9-1J-hRq">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="104"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="LzC-2U-7rN">
+                                                    <rect key="frame" x="16" y="12" width="80" height="80"/>
+                                                    <color key="backgroundColor" red="0.96078431372549022" green="0.96862745098039216" blue="0.98039215686274506" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="80" id="pc1-Wd-001"/>
+                                                        <constraint firstAttribute="height" constant="80" id="pc2-Ht-002"/>
+                                                    </constraints>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                            <integer key="value" value="12"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                    </userDefinedRuntimeAttributes>
+                                                </imageView>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="sfI-2A-cPN">
+                                                    <rect key="frame" x="108" y="12" width="269" height="80"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="название" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bFV-6Z-r2R">
+                                                            <rect key="frame" x="0.0" y="0.0" width="269" height="20.333333333333332"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="цена" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jWf-aK-d4t">
+                                                            <rect key="frame" x="0.0" y="24.333333333333329" width="269" height="20.333333333333329"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="наличие" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dny-S9-DzB">
+                                                            <rect key="frame" x="0.0" y="48.666666666666657" width="269" height="16"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="LzC-2U-7rN" firstAttribute="leading" secondItem="qc9-1J-hRq" secondAttribute="leading" constant="16" id="pc3-Ld-003"/>
+                                                <constraint firstItem="LzC-2U-7rN" firstAttribute="top" secondItem="qc9-1J-hRq" secondAttribute="top" constant="12" id="pc4-Tp-004"/>
+                                                <constraint firstItem="qc9-1J-hRq" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="LzC-2U-7rN" secondAttribute="bottom" constant="12" id="pc5-Bt-005"/>
+                                                <constraint firstItem="sfI-2A-cPN" firstAttribute="leading" secondItem="LzC-2U-7rN" secondAttribute="trailing" constant="12" id="pc6-Sl-006"/>
+                                                <constraint firstItem="qc9-1J-hRq" firstAttribute="trailing" secondItem="sfI-2A-cPN" secondAttribute="trailing" constant="16" id="pc7-St-007"/>
+                                                <constraint firstItem="sfI-2A-cPN" firstAttribute="top" relation="greaterThanOrEqual" secondItem="qc9-1J-hRq" secondAttribute="top" constant="12" id="pc8-Sp-008"/>
+                                                <constraint firstItem="qc9-1J-hRq" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="sfI-2A-cPN" secondAttribute="bottom" constant="12" id="pc9-Sb-009"/>
+                                                <constraint firstItem="sfI-2A-cPN" firstAttribute="centerY" secondItem="qc9-1J-hRq" secondAttribute="centerY" id="pca-Sc-010"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="nameLabel" destination="bFV-6Z-r2R" id="pcb-On-011"/>
+                                            <outlet property="priceLabel" destination="jWf-aK-d4t" id="pcc-Op-012"/>
+                                            <outlet property="productImageView" destination="LzC-2U-7rN" id="pcd-Oi-013"/>
+                                            <outlet property="stockLabel" destination="dny-S9-DzB" id="pce-Os-014"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
                             </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="j2Z-3I-qpG"/>

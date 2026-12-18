@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		9F31AB4F30D5B84400E6FF5F /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 9F31AB4E30D5B84400E6FF5F /* Kingfisher */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		9F31AAEA30D57E1F00E6FF5F /* Digitron.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Digitron.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +40,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9F31AB4F30D5B84400E6FF5F /* Kingfisher in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +83,7 @@
 			);
 			name = Digitron;
 			packageProductDependencies = (
+				9F31AB4E30D5B84400E6FF5F /* Kingfisher */,
 			);
 			productName = Digitron;
 			productReference = 9F31AAEA30D57E1F00E6FF5F /* Digitron.app */;
@@ -107,6 +113,9 @@
 			);
 			mainGroup = 9F31AAE130D57E1F00E6FF5F;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9F31AB4D30D5B84400E6FF5F /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 9F31AAEB30D57E1F00E6FF5F /* Products */;
 			projectDirPath = "";
@@ -341,6 +350,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		9F31AB4D30D5B84400E6FF5F /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.17.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9F31AB4E30D5B84400E6FF5F /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F31AB4D30D5B84400E6FF5F /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 9F31AAE230D57E1F00E6FF5F /* Project object */;
 }
