@@ -7,14 +7,7 @@
 
 import Foundation
 
-enum SortProduct {
-    case priceAsc
-    case priceDesc
-    case name
-}
-
 struct ProductService {
-
 
     func fetchProducts(
         page: Int,
@@ -22,7 +15,7 @@ struct ProductService {
         sort: SortProduct? = nil,
         completion: @escaping (Result<ProductsResponse, Error>) -> Void
     ) {
-        var urlString = "\(API.baseURL)/products?page=\(page)&pageSize=20"
+        var urlString = "\(API.baseURL)/products?page=\(page)&pageSize=50"
         if inStockOnly { urlString += "&inStock=true" }
         if sort == .priceAsc { urlString += "&sort=price-asc" }
         if sort == .priceDesc { urlString += "&sort=price-desc" }

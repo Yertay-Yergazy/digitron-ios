@@ -31,7 +31,7 @@
             <objects>
                 <navigationController id="QJI-Lw-an4" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Избранное" image="heart" catalog="system" id="T7H-YT-ZuR"/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="uLT-cl-fL2">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="uLT-cl-fL2">
                         <rect key="frame" x="0.0" y="118" width="393" height="54"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
@@ -46,25 +46,145 @@
         <!--Избранное-->
         <scene sceneID="Lbj-fc-GY2">
             <objects>
-                <viewController id="Yv9-Lz-jcz" sceneMemberID="viewController">
+                <viewController id="Yv9-Lz-jcz" customClass="FavoritesViewController" customModule="Digitron" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="ceS-9n-G1d">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="fv1-Tb-501">
+                                <rect key="frame" x="0.0" y="172" width="393" height="563"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="default" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="ProductCell" id="zJh-Le-7ko" customClass="ProductCell" customModule="Digitron" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="105"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="zJh-Le-7ko" id="zc9-1J-hRq">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="105"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="zzC-2U-7rN">
+                                                    <rect key="frame" x="16" y="12" width="80" height="80"/>
+                                                    <color key="backgroundColor" red="0.96078431372549022" green="0.96862745098039216" blue="0.98039215686274506" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="80" id="zc1-Wd-001"/>
+                                                        <constraint firstAttribute="height" constant="80" id="zc2-Ht-002"/>
+                                                    </constraints>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                            <integer key="value" value="12"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                    </userDefinedRuntimeAttributes>
+                                                </imageView>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="zfI-2A-cPN">
+                                                    <rect key="frame" x="108" y="21.666666666666671" width="269" height="62"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="название" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zFV-6Z-r2R">
+                                                            <rect key="frame" x="0.0" y="0.0" width="269" height="18"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="цена" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zWf-aK-d4t">
+                                                            <rect key="frame" x="0.0" y="22" width="269" height="20.333333333333329"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="наличие" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zny-S9-DzB">
+                                                            <rect key="frame" x="0.0" y="46.333333333333329" width="269" height="15.666666666666664"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                </stackView>
+                                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="heart.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="zh1-Ht-401">
+                                                                                        <rect key="frame" x="353" y="40" width="24" height="24"/>
+                                                                                        <color key="tintColor" systemColor="systemRedColor"/>
+                                                                                        <constraints>
+                                                                                            <constraint firstAttribute="width" constant="24" id="zh2-Hw-402"/>
+                                                                                            <constraint firstAttribute="height" constant="24" id="zh3-Hh-403"/>
+                                                                                        </constraints>
+                                                                                    </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="zzC-2U-7rN" firstAttribute="leading" secondItem="zc9-1J-hRq" secondAttribute="leading" constant="16" id="zc3-Ld-003"/>
+                                                <constraint firstItem="zzC-2U-7rN" firstAttribute="top" secondItem="zc9-1J-hRq" secondAttribute="top" constant="12" id="zc4-Tp-004"/>
+                                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="zzC-2U-7rN" secondAttribute="bottom" constant="12" id="zc5-Bt-005"/>
+                                                <constraint firstItem="zfI-2A-cPN" firstAttribute="leading" secondItem="zzC-2U-7rN" secondAttribute="trailing" constant="12" id="zc6-Sl-006"/>
+                                                <constraint firstItem="zh1-Ht-401" firstAttribute="leading" secondItem="zfI-2A-cPN" secondAttribute="trailing" constant="12" id="zc7-St-007"/>
+                                                                                    <constraint firstAttribute="trailing" secondItem="zh1-Ht-401" secondAttribute="trailing" constant="16" id="zh4-Ht-404"/>
+                                                                                    <constraint firstItem="zh1-Ht-401" firstAttribute="centerY" secondItem="zc9-1J-hRq" secondAttribute="centerY" id="zh5-Hc-405"/>
+                                                <constraint firstItem="zfI-2A-cPN" firstAttribute="top" relation="greaterThanOrEqual" secondItem="zc9-1J-hRq" secondAttribute="top" constant="12" id="zc8-Sp-008"/>
+                                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="zfI-2A-cPN" secondAttribute="bottom" constant="12" id="zc9-Sb-009"/>
+                                                <constraint firstItem="zfI-2A-cPN" firstAttribute="centerY" secondItem="zc9-1J-hRq" secondAttribute="centerY" id="zca-Sc-010"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="nameLabel" destination="zFV-6Z-r2R" id="zcb-On-011"/>
+                                            <outlet property="priceLabel" destination="zWf-aK-d4t" id="zcc-Op-012"/>
+                                            <outlet property="productImageView" destination="zzC-2U-7rN" id="zcd-Oi-013"/>
+                                            <outlet property="stockLabel" destination="zny-S9-DzB" id="zce-Os-014"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="fv2-Es-502">
+                                <rect key="frame" x="40" y="340" width="313" height="172"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="heart" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="fv3-Ei-503">
+                                        <rect key="frame" x="128" y="1" width="56" height="54"/>
+                                        <color key="tintColor" systemColor="secondaryLabelColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="56" id="fv4-Ew-504"/>
+                                            <constraint firstAttribute="height" constant="56" id="fv5-Eh-505"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Пока ничего нет" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fv6-Et-506">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Добавляйте товары из каталога, нажав на сердечко в карточке" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fv7-Ex-507">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="lx1-xi-2Zl"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="fv1-Tb-501" firstAttribute="leading" secondItem="lx1-xi-2Zl" secondAttribute="leading" id="fv8-Tl-508"/>
+                            <constraint firstItem="fv1-Tb-501" firstAttribute="top" secondItem="lx1-xi-2Zl" secondAttribute="top" id="fv9-Tt-509"/>
+                            <constraint firstItem="lx1-xi-2Zl" firstAttribute="trailing" secondItem="fv1-Tb-501" secondAttribute="trailing" id="fva-Tr-510"/>
+                            <constraint firstItem="lx1-xi-2Zl" firstAttribute="bottom" secondItem="fv1-Tb-501" secondAttribute="bottom" id="fvb-Tb-511"/>
+                            <constraint firstItem="fv2-Es-502" firstAttribute="centerX" secondItem="lx1-xi-2Zl" secondAttribute="centerX" id="fvc-Ex-512"/>
+                            <constraint firstItem="fv2-Es-502" firstAttribute="centerY" secondItem="lx1-xi-2Zl" secondAttribute="centerY" id="fvd-Ey-513"/>
+                            <constraint firstItem="fv2-Es-502" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="lx1-xi-2Zl" secondAttribute="leading" constant="40" id="fve-El-514"/>
+                            <constraint firstItem="lx1-xi-2Zl" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="fv2-Es-502" secondAttribute="trailing" constant="40" id="fvf-Er-515"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Избранное" largeTitleDisplayMode="always" id="Xo3-t7-h0V"/>
+                    <connections>
+                        <outlet property="emptyStackView" destination="fv2-Es-502" id="fvg-Oe-516"/>
+                        <outlet property="tableView" destination="fv1-Tb-501" id="fvh-Ot-517"/>
+                        <segue destination="dT2-Vc-002" kind="show" identifier="showDetail" id="fvi-Sg-518"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="29z-jt-uxj" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2603" y="672"/>
+            <point key="canvasLocation" x="2603" y="1500"/>
         </scene>
         <!--Каталог-->
         <scene sceneID="moE-bC-GKd">
             <objects>
                 <navigationController title="Каталог" id="I15-Hh-5q2" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Каталог" image="square.grid.2x2" catalog="system" id="jq5-8A-OwY"/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="HmW-mo-buO">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="HmW-mo-buO">
                         <rect key="frame" x="0.0" y="118" width="393" height="54"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
@@ -89,10 +209,10 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="default" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="ProductCell" id="mJh-Le-7ko" customClass="ProductCell" customModule="Digitron" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="50" width="393" height="104"/>
+                                        <rect key="frame" x="0.0" y="50" width="393" height="105"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="mJh-Le-7ko" id="qc9-1J-hRq">
-                                            <rect key="frame" x="0.0" y="0.0" width="393" height="104"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="105"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="LzC-2U-7rN">
@@ -109,22 +229,22 @@
                                                     </userDefinedRuntimeAttributes>
                                                 </imageView>
                                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="sfI-2A-cPN">
-                                                    <rect key="frame" x="108" y="12" width="269" height="80"/>
+                                                    <rect key="frame" x="108" y="21.666666666666671" width="269" height="62"/>
                                                     <subviews>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="название" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bFV-6Z-r2R">
-                                                            <rect key="frame" x="0.0" y="0.0" width="269" height="20.333333333333332"/>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="название" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bFV-6Z-r2R">
+                                                            <rect key="frame" x="0.0" y="0.0" width="269" height="18"/>
                                                             <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="цена" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jWf-aK-d4t">
-                                                            <rect key="frame" x="0.0" y="24.333333333333329" width="269" height="20.333333333333329"/>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="цена" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jWf-aK-d4t">
+                                                            <rect key="frame" x="0.0" y="22" width="269" height="20.333333333333329"/>
                                                             <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="наличие" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dny-S9-DzB">
-                                                            <rect key="frame" x="0.0" y="48.666666666666657" width="269" height="16"/>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="наличие" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dny-S9-DzB">
+                                                            <rect key="frame" x="0.0" y="46.333333333333329" width="269" height="15.666666666666664"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
@@ -135,11 +255,11 @@
                                             <constraints>
                                                 <constraint firstItem="LzC-2U-7rN" firstAttribute="leading" secondItem="qc9-1J-hRq" secondAttribute="leading" constant="16" id="pc3-Ld-003"/>
                                                 <constraint firstItem="LzC-2U-7rN" firstAttribute="top" secondItem="qc9-1J-hRq" secondAttribute="top" constant="12" id="pc4-Tp-004"/>
-                                                <constraint firstItem="qc9-1J-hRq" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="LzC-2U-7rN" secondAttribute="bottom" constant="12" id="pc5-Bt-005"/>
+                                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="LzC-2U-7rN" secondAttribute="bottom" constant="12" id="pc5-Bt-005"/>
                                                 <constraint firstItem="sfI-2A-cPN" firstAttribute="leading" secondItem="LzC-2U-7rN" secondAttribute="trailing" constant="12" id="pc6-Sl-006"/>
-                                                <constraint firstItem="qc9-1J-hRq" firstAttribute="trailing" secondItem="sfI-2A-cPN" secondAttribute="trailing" constant="16" id="pc7-St-007"/>
+                                                <constraint firstAttribute="trailing" secondItem="sfI-2A-cPN" secondAttribute="trailing" constant="16" id="pc7-St-007"/>
                                                 <constraint firstItem="sfI-2A-cPN" firstAttribute="top" relation="greaterThanOrEqual" secondItem="qc9-1J-hRq" secondAttribute="top" constant="12" id="pc8-Sp-008"/>
-                                                <constraint firstItem="qc9-1J-hRq" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="sfI-2A-cPN" secondAttribute="bottom" constant="12" id="pc9-Sb-009"/>
+                                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="sfI-2A-cPN" secondAttribute="bottom" constant="12" id="pc9-Sb-009"/>
                                                 <constraint firstItem="sfI-2A-cPN" firstAttribute="centerY" secondItem="qc9-1J-hRq" secondAttribute="centerY" id="pca-Sc-010"/>
                                             </constraints>
                                         </tableViewCellContentView>
@@ -152,29 +272,321 @@
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" animating="YES" style="large" hidesWhenStopped="YES" translatesAutoresizingMaskIntoConstraints="NO" id="yAr-Ro-1yE">
+                                <rect key="frame" x="178" y="407.66666666666669" width="37" height="37"/>
+                            </activityIndicatorView>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="r4E-nP-fVT">
+                                <rect key="frame" x="40" y="340" width="313" height="172"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="exclamationmark.triangle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="BDB-Z1-lR3">
+                                        <rect key="frame" x="128.66666666666666" y="1" width="56" height="54"/>
+                                        <color key="tintColor" systemColor="secondaryLabelColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="56" id="ms1-Iw-101"/>
+                                            <constraint firstAttribute="height" constant="56" id="ms2-Ih-102"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Не удалось загрузить" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3FE-8l-JYo">
+                                        <rect key="frame" x="75" y="68" width="163" height="24"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Проверьте подключение к интернету и попробуйте ещё раз" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tte-ty-GDh">
+                                        <rect key="frame" x="0.0" y="104" width="313" height="36"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xF7-ZJ-aAm">
+                                        <rect key="frame" x="109" y="152" width="95" height="20"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Повторить"/>
+                                        <connections>
+                                            <action selector="retryTapped:" destination="u9v-2H-ffM" eventType="touchUpInside" id="oc6-Ra-206"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="j2Z-3I-qpG"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="HkW-3N-si7" firstAttribute="leading" secondItem="j2Z-3I-qpG" secondAttribute="leading" id="691-cx-EO2"/>
                             <constraint firstItem="HkW-3N-si7" firstAttribute="top" secondItem="j2Z-3I-qpG" secondAttribute="top" id="8W7-QW-U9P"/>
+                            <constraint firstItem="yAr-Ro-1yE" firstAttribute="centerY" secondItem="KL9-Wo-1Ar" secondAttribute="centerY" id="9Tm-YF-bWo"/>
+                            <constraint firstItem="yAr-Ro-1yE" firstAttribute="centerX" secondItem="KL9-Wo-1Ar" secondAttribute="centerX" id="RpP-Yw-rzK"/>
                             <constraint firstItem="j2Z-3I-qpG" firstAttribute="trailing" secondItem="HkW-3N-si7" secondAttribute="trailing" id="Xhm-jT-gWY"/>
                             <constraint firstItem="j2Z-3I-qpG" firstAttribute="bottom" secondItem="HkW-3N-si7" secondAttribute="bottom" id="gw7-dQ-I9L"/>
+                            <constraint firstItem="r4E-nP-fVT" firstAttribute="centerX" secondItem="j2Z-3I-qpG" secondAttribute="centerX" id="ms3-Cx-103"/>
+                            <constraint firstItem="r4E-nP-fVT" firstAttribute="centerY" secondItem="j2Z-3I-qpG" secondAttribute="centerY" id="ms4-Cy-104"/>
+                            <constraint firstItem="r4E-nP-fVT" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="j2Z-3I-qpG" secondAttribute="leading" constant="40" id="ms5-Ld-105"/>
+                            <constraint firstItem="j2Z-3I-qpG" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="r4E-nP-fVT" secondAttribute="trailing" constant="40" id="ms6-Tr-106"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Каталог" largeTitleDisplayMode="always" id="OjP-dd-eWh"/>
+                    <navigationItem key="navigationItem" title="Каталог" largeTitleDisplayMode="always" id="OjP-dd-eWh">
+                        <barButtonItem key="rightBarButtonItem" title="Фильтр" id="ct1-Fb-301">
+                            <connections>
+                                <segue destination="fL2-Vc-002" kind="presentation" identifier="showFilter" modalPresentationStyle="pageSheet" id="ct2-Sg-302"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
+                        <outlet property="loadingIndicator" destination="yAr-Ro-1yE" id="oc1-Li-201"/>
+                        <outlet property="messageStackView" destination="r4E-nP-fVT" id="oc2-Ms-202"/>
+                        <outlet property="messageTextLabel" destination="Tte-ty-GDh" id="oc3-Mx-203"/>
+                        <outlet property="messageTitleLabel" destination="3FE-8l-JYo" id="oc4-Mt-204"/>
+                        <outlet property="retryButton" destination="xF7-ZJ-aAm" id="oc5-Rb-205"/>
                         <outlet property="tableView" destination="HkW-3N-si7" id="0Gh-bH-pwZ"/>
+                        <segue destination="dT2-Vc-002" kind="show" identifier="showDetail" id="ct3-Sg-303"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="JPf-9Y-0B9" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2605" y="-28"/>
         </scene>
+        <!--Product Detail-->
+        <scene sceneID="dT1-Sc-001">
+            <objects>
+                <viewController id="dT2-Vc-002" customClass="ProductDetailViewController" customModule="Digitron" customModuleProvider="target" hidesBottomBarWhenPushed="YES" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="dT3-Vw-003">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dT4-Sv-004">
+                                <rect key="frame" x="0.0" y="118" width="393" height="634"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="dT5-Ms-005">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="600"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="dT6-Hi-006">
+                                                <rect key="frame" x="0.0" y="0.0" width="393" height="280"/>
+                                                <color key="backgroundColor" red="0.96078431372549022" green="0.96862745098039216" blue="0.98039215686274506" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="280" id="dT7-Hh-007"/>
+                                                </constraints>
+                                            </imageView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dT8-If-008">
+                                                <rect key="frame" x="0.0" y="280" width="393" height="320"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Название товара" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dT9-Nl-009">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Цена" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dTa-Pl-010">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="В наличии" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dTb-Sl-011">
+                                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="dTc-Ss-012">
+                                                        <rect key="frame" x="16" y="100" width="361" height="60"/>
+                                                        <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Характеристики" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dTd-St-013">
+                                                            <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="dTe-Sk-014">
+                                                                <rect key="frame" x="0.0" y="24" width="361" height="36"/>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="dTf-Ds-015">
+                                                        <rect key="frame" x="16" y="170" width="361" height="60"/>
+                                                        <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Описание" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dTg-Dt-016">
+                                                            <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Описание товара" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dTh-Dl-017">
+                                                            <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <edgeInsets key="layoutMargins" top="16" left="16" bottom="16" right="16"/>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="dT5-Ms-005" firstAttribute="top" secondItem="dTi-Cg-018" secondAttribute="top" id="dTj-Ct-019"/>
+                                    <constraint firstItem="dT5-Ms-005" firstAttribute="leading" secondItem="dTi-Cg-018" secondAttribute="leading" id="dTk-Cl-020"/>
+                                    <constraint firstItem="dT5-Ms-005" firstAttribute="trailing" secondItem="dTi-Cg-018" secondAttribute="trailing" id="dTl-Cr-021"/>
+                                    <constraint firstItem="dT5-Ms-005" firstAttribute="bottom" secondItem="dTi-Cg-018" secondAttribute="bottom" id="dTm-Cb-022"/>
+                                    <constraint firstItem="dT5-Ms-005" firstAttribute="width" secondItem="dTn-Fg-023" secondAttribute="width" id="dTo-Fw-024"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="dTi-Cg-018"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="dTn-Fg-023"/>
+                            </scrollView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dTp-Bb-025">
+                                <rect key="frame" x="0.0" y="752" width="393" height="74"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dTq-Fb-026">
+                                        <rect key="frame" x="16" y="12" width="361" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="dTr-Fh-027"/>
+                                        </constraints>
+                                        <state key="normal" title="В избранное"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="heart" catalog="system" title="В избранное" imagePadding="8" cornerStyle="large"/>
+                                        <connections>
+                                            <action selector="favoriteTapped:" destination="dT2-Vc-002" eventType="touchUpInside" id="dTs-Fa-028"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="dTq-Fb-026" firstAttribute="top" secondItem="dTp-Bb-025" secondAttribute="top" constant="12" id="dTt-Bt-029"/>
+                                    <constraint firstItem="dTq-Fb-026" firstAttribute="leading" secondItem="dTp-Bb-025" secondAttribute="leading" constant="16" id="dTu-Bl-030"/>
+                                    <constraint firstAttribute="trailing" secondItem="dTq-Fb-026" secondAttribute="trailing" constant="16" id="dTv-Br-031"/>
+                                    <constraint firstAttribute="bottom" secondItem="dTq-Fb-026" secondAttribute="bottom" constant="12" id="dTw-Bb-032"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="dTx-Sa-033"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="dT4-Sv-004" firstAttribute="top" secondItem="dTx-Sa-033" secondAttribute="top" id="dTy-Vt-034"/>
+                            <constraint firstItem="dT4-Sv-004" firstAttribute="leading" secondItem="dT3-Vw-003" secondAttribute="leading" id="dTz-Vl-035"/>
+                            <constraint firstItem="dT3-Vw-003" firstAttribute="trailing" secondItem="dT4-Sv-004" secondAttribute="trailing" id="dU0-Vr-036"/>
+                            <constraint firstItem="dTp-Bb-025" firstAttribute="top" secondItem="dT4-Sv-004" secondAttribute="bottom" id="dU1-Vb-037"/>
+                            <constraint firstItem="dTp-Bb-025" firstAttribute="leading" secondItem="dT3-Vw-003" secondAttribute="leading" id="dU2-Bl-038"/>
+                            <constraint firstItem="dT3-Vw-003" firstAttribute="trailing" secondItem="dTp-Bb-025" secondAttribute="trailing" id="dU3-Br-039"/>
+                            <constraint firstItem="dTx-Sa-033" firstAttribute="bottom" secondItem="dTp-Bb-025" secondAttribute="bottom" id="dU4-Bb-040"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="dU5-Ni-041"/>
+                    <connections>
+                        <outlet property="descriptionLabel" destination="dTh-Dl-017" id="dU6-O1-042"/>
+                        <outlet property="descriptionSectionStackView" destination="dTf-Ds-015" id="dU7-O2-043"/>
+                        <outlet property="favoriteButton" destination="dTq-Fb-026" id="dU8-O3-044"/>
+                        <outlet property="heroImageView" destination="dT6-Hi-006" id="dU9-O4-045"/>
+                        <outlet property="nameLabel" destination="dT9-Nl-009" id="dUa-O5-046"/>
+                        <outlet property="priceLabel" destination="dTa-Pl-010" id="dUb-O6-047"/>
+                        <outlet property="specsSectionStackView" destination="dTc-Ss-012" id="dUc-O7-048"/>
+                        <outlet property="specsStackView" destination="dTe-Sk-014" id="dUd-O8-049"/>
+                        <outlet property="stockLabel" destination="dTb-Sl-011" id="dUe-O9-050"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dUf-Fr-051" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3500" y="0"/>
+        </scene>
+        <!--Filter-->
+        <scene sceneID="fL1-Sc-001">
+            <objects>
+                <viewController id="fL2-Vc-002" customClass="FilterViewController" customModule="Digitron" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="fL3-Vw-003">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="fL4-St-004">
+                                <rect key="frame" x="16" y="80" width="361" height="300"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Сортировка и фильтр" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fL5-Tl-005">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="fL6-Sg-006">
+                                        <rect key="frame" x="0.0" y="36" width="361" height="62"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Сортировка" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fL7-Sl-007">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="fL8-Sc-008">
+                                                <rect key="frame" x="0.0" y="30" width="361" height="32"/>
+                                                <segments>
+                                                    <segment title="Цена ↑"/>
+                                                    <segment title="Цена ↓"/>
+                                                    <segment title="По названию"/>
+                                                </segments>
+                                            </segmentedControl>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="fL9-Sr-009">
+                                        <rect key="frame" x="0.0" y="114" width="361" height="31"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Только в наличии" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fLa-Ol-010">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="fLb-Sw-011">
+                                                <rect key="frame" x="312" y="0.0" width="51" height="31"/>
+                                            </switch>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fLc-Ab-012">
+                                        <rect key="frame" x="0.0" y="161" width="361" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="fLd-Ah-013"/>
+                                        </constraints>
+                                        <state key="normal" title="Применить"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Применить" cornerStyle="large"/>
+                                        <connections>
+                                            <action selector="applyTapped:" destination="fL2-Vc-002" eventType="touchUpInside" id="fLe-Aa-014"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fLf-Cb-015">
+                                        <rect key="frame" x="0.0" y="227" width="361" height="34.333333333333343"/>
+                                        <state key="normal" title="Отмена"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Отмена"/>
+                                        <connections>
+                                            <action selector="cancelTapped:" destination="fL2-Vc-002" eventType="touchUpInside" id="fLg-Ca-016"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="fLh-Sa-017"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="fL4-St-004" firstAttribute="top" secondItem="fLh-Sa-017" secondAttribute="top" constant="24" id="fLi-St-018"/>
+                            <constraint firstItem="fL4-St-004" firstAttribute="leading" secondItem="fLh-Sa-017" secondAttribute="leading" constant="16" id="fLj-Sl-019"/>
+                            <constraint firstItem="fLh-Sa-017" firstAttribute="trailing" secondItem="fL4-St-004" secondAttribute="trailing" constant="16" id="fLk-Sr-020"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="inStockSwitch" destination="fLb-Sw-011" id="fLl-O1-021"/>
+                        <outlet property="sortSegmentedControl" destination="fL8-Sc-008" id="fLm-O2-022"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fLn-Fr-023" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3500" y="1100"/>
+        </scene>
     </scenes>
     <resources>
+        <image name="exclamationmark.triangle" catalog="system" width="128" height="109"/>
         <image name="heart" catalog="system" width="128" height="107"/>
         <image name="square.grid.2x2" catalog="system" width="128" height="114"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
